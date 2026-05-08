@@ -1,0 +1,57 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+*.pot
+*.pyc
+*.pyo
+.env
+.env.*
+venv/
+.idea/
+.vscode/
+.DS_Store
+*.egg-info/
+build/
+dist/
+__pycache__/
+htmlcov/
+coverage.xml
+.pytest_cache/
+*.sqlite3
+*.sqlite
+node_modules/
+*.log
+staticfiles/
+.env
+
+# Docker
+*.local
+docker-compose.override.yml
+
+# IDE
+.vscode/
+.idea/
+
+# Python bytecode
+*.pyc
+*.pyo
+
+# Distribution
+dist/
+build/
+
+# System files
+*.swp
+*.swo
+
+# Django stuff:
+*.log
+*.pot
+*.py[cod]
+
+# PyTest
+.cache/
+
+# Nginx
+nginx/conf.d/*.conf
