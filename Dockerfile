@@ -16,6 +16,7 @@ COPY . /app
 
 RUN mkdir -p /app/staticfiles
 
+ENV PYTHONPATH="/app/src:$PYTHONPATH"
 ENV PATH="/root/.local/bin:$PATH"
 
 CMD ["gunicorn", "config.asgi:application", "-k", "uvicorn.workers.UvicornWorker", "--bind", "0.0.0.0:8000", "--workers", "2"]

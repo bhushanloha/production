@@ -7,6 +7,4 @@ User = get_user_model()
 
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
-    fieldsets = UserAdmin.fieldsets + (
-        ('Additional', {'fields': ('is_staff', 'is_active')}),
-    )
+    pass

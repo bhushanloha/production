@@ -1,0 +1,28 @@
+services:
+  - type: web_service
+    name: product-api
+    env: docker
+    region: oregon
+    branch: master
+    dockerfilePath: Dockerfile
+    buildCommand: docker build -f Dockerfile -t product-api .
+    startCommand: gunicorn config.asgi:application -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --workers 2
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generator: secret
+      - key: ALLOWED_HOSTS
+        value: "product-api.onrender.com"
+      - key: DATABASE_URL
+        fromService: product-api-db
+      - key: REDIS_URL
+        value: "redis://localhost:6379/1"
+      - key: DJANGO_STATIC_ROOT
+        value: "/app/staticfiles"
+
+  - type: postgres
+    name: product-api-db
+    plan: starter
+    databaseName: product_api
+    region: oregon
